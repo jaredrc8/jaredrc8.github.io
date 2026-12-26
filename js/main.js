@@ -196,7 +196,7 @@ function renderBlock(b) {
         </figure>`;
     case "gallery":
       return `
-        <div class="post-gallery wide cols-${Math.min(b.images.length, 3)}">
+        <div class="post-gallery wide cols-${Math.min(b.images.length, 3)}"${b.shape ? ` style="--shape:${esc(b.shape)}"` : ""}>
           ${b.images
             .map(
               (g) => `
