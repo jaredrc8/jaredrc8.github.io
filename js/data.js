@@ -221,6 +221,7 @@ const PROJECTS = [
      { type: "image",   src: "...", caption: "...", wide: true }   // wide is optional
      { type: "gallery", images: [{ src, caption }, ...] }           // 2 or 3 photos side by side
          add shape: "4 / 3" for landscape photos or "3 / 4" for portrait ones
+     { type: "video",   src: "...mp4", poster: "...jpg", caption: "...", wide: true }  // silent loop, plays like a GIF
      { type: "quote",   text: "..." }
    -------------------------------------------------------------------------- */
 const TRAVELS = [
@@ -229,15 +230,128 @@ const TRAVELS = [
     title: "Malaysia",
     location: "",                             // optional, shown before the date
     date: "2026",
-    cover: "images/placeholder.svg",
+    cover: "images/travel/malaysia-2026/cover.jpg",
     summary: "Exploring family roots in Malaysia.",
     content: [
-      { type: "text", text: "Story coming soon." },
-      { type: "image", src: "images/placeholder.svg", caption: "", wide: true },
-      { type: "gallery", images: [
-        { src: "images/placeholder.svg", caption: "" },
-        { src: "images/placeholder.svg", caption: "" },
+      { type: "text", text: "Two weeks of temples, wildlife and a lot of eating, from Borneo to the peninsula." },
+      { type: "heading", text: "Kota Kinabalu, Sabah" },
+      { type: "text", text: "The first stop was Kota Kinabalu, on the north coast of Borneo. On a river cruise at sunset I saw proboscis monkeys, which live only on this island, and one very well-camouflaged crocodile." },
+      { type: "image", src: "images/travel/malaysia-2026/01-sabah-proboscis.jpg", caption: "A proboscis monkey, nose first", wide: true },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/malaysia-2026/01-sabah-river.jpg", caption: "The river just before sunset" },
+        { src: "images/travel/malaysia-2026/01-sabah-crocodile.jpg", caption: "The reason nobody was swimming" },
       ] },
+      { type: "image", src: "images/travel/malaysia-2026/01-sabah-monkey-silhouette.jpg", caption: "Best seat in the jungle", wide: true },
+      { type: "text", text: "Back in the city, it was time to eat." },
+      { type: "image", src: "images/travel/malaysia-2026/01-sabah-seafood.jpg", caption: "See hum (cockles), two kinds of fish, and fresh coconuts", wide: true },
+      { type: "image", src: "images/travel/malaysia-2026/01-sabah-us.jpg", caption: "Left to right: me, my girlfriend and my brother at the market", wide: true },
+      { type: "gallery", shape: "4 / 3", images: [
+        { src: "images/travel/malaysia-2026/01-sabah-beef-noodles.jpg", caption: "Gu bak hoon, beef noodle soup, for breakfast" },
+        { src: "images/travel/malaysia-2026/01-sabah-durian-stall.jpg", caption: "A durian stall" },
+        { src: "images/travel/malaysia-2026/01-sabah-satay.jpg", caption: "Satay, by the tray" },
+      ] },
+      { type: "gallery", shape: "3 / 4", images: [
+        { src: "images/travel/malaysia-2026/01-sabah-giant-durian.jpg", caption: "The biggest durian of the trip" },
+        { src: "images/travel/malaysia-2026/01-sabah-mee-goreng.jpg", caption: "Mee goreng" },
+      ] },
+      { type: "heading", text: "Sibu, Sarawak" },
+      { type: "text", text: "Sibu is a town on the Rajang River. I got there on Christmas Eve, with the lanterns lit at the Tua Pek Kong Temple." },
+      { type: "gallery", shape: "3 / 4", images: [
+        { src: "images/travel/malaysia-2026/02-sibu-temple-night.jpg", caption: "The temple on Christmas Eve" },
+        { src: "images/travel/malaysia-2026/02-sibu-pagoda.jpg", caption: "The same pagoda by day" },
+      ] },
+      { type: "image", src: "images/travel/malaysia-2026/02-sibu-street.jpg", caption: "The street where my mother grew up", wide: true },
+      { type: "image", src: "images/travel/malaysia-2026/02-sibu-brothers.jpg", caption: "With my brother at the market on Christmas morning", wide: true },
+      { type: "text", text: "Christmas dinner options were at the night market: steamed pau, and roast meats in every shade of red." },
+      { type: "image", src: "images/travel/malaysia-2026/02-sibu-night-market-meats.jpg", caption: "Roast meats at the night market", wide: true },
+      { type: "gallery", shape: "3 / 4", images: [
+        { src: "images/travel/malaysia-2026/02-sibu-fruit.jpg", caption: "Mangosteen and rambutan on Christmas morning" },
+        { src: "images/travel/malaysia-2026/02-sibu-night-market-buns.jpg", caption: "Pau straight from the steamer" },
+      ] },
+      { type: "gallery", shape: "4 / 3", images: [
+        { src: "images/travel/malaysia-2026/02-sibu-night-market.jpg", caption: "The night market" },
+        { src: "images/travel/malaysia-2026/02-sibu-heritage.jpg", caption: "The story of the Chinese in Sibu" },
+        { src: "images/travel/malaysia-2026/02-sibu-hokkien.jpg", caption: "The Hokkiens, whose language my mother speaks" },
+      ] },
+      { type: "text", text: "I went back to the temple in daylight. Its seven-storey pagoda looks out over the Rajang." },
+      { type: "image", src: "images/travel/malaysia-2026/02-sibu-temple-gate.jpg", caption: "Golden lions at the temple gate", wide: true },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/malaysia-2026/02-sibu-rajang-river.jpg", caption: "The Rajang River from the temple" },
+        { src: "images/travel/malaysia-2026/02-sibu-fishing.jpg", caption: "Fishing on the Rajang" },
+      ] },
+      { type: "gallery", shape: "3 / 4", images: [
+        { src: "images/travel/malaysia-2026/02-sibu-dessert.jpg", caption: "Shaved ice, coconut milk and green cendol jelly" },
+        { src: "images/travel/malaysia-2026/02-sibu-kampua.jpg", caption: "Kampua mee, Sibu's signature noodles" },
+      ] },
+      { type: "heading", text: "Kuching, Sarawak" },
+      { type: "text", text: "Kuching is the capital of Sarawak. The first morning started with Sarawak laksa, at the same restaurant Anthony Bourdain visited on his show." },
+      { type: "image", src: "images/travel/malaysia-2026/03-kuching-laksa.jpg", caption: "Sarawak laksa, popiah and kopi", wide: true },
+      { type: "text", text: "The old town has a temple around every corner, all of them busy with incense and lanterns." },
+      { type: "image", src: "images/travel/malaysia-2026/03-kuching-lantern-temple.jpg", caption: "A sky full of lanterns", wide: true },
+      { type: "gallery", shape: "4 / 3", images: [
+        { src: "images/travel/malaysia-2026/03-kuching-shophouses.jpg", caption: "Shophouses in the old town" },
+        { src: "images/travel/malaysia-2026/03-kuching-altar.jpg", caption: "Inside at the altar" },
+        { src: "images/travel/malaysia-2026/03-kuching-dragon-temple.jpg", caption: "More dragons than roof" },
+      ] },
+      { type: "image", src: "images/travel/malaysia-2026/03-kuching-crocodile.jpg", caption: "A closer look at a crocodile, this time at a crocodile farm", wide: true },
+      { type: "text", text: "That afternoon I went to the orangutan sanctuary outside the city, where this one came out and posed like it had done this before." },
+      { type: "image", src: "images/travel/malaysia-2026/03-kuching-orangutan.jpg", caption: "Deep in thought", wide: true },
+      { type: "gallery", shape: "3 / 4", images: [
+        { src: "images/travel/malaysia-2026/03-kuching-red-wine-mee-sua.jpg", caption: "Ang chow mee sua, noodles in red wine chicken soup" },
+        { src: "images/travel/malaysia-2026/03-kuching-pork-noodles.jpg", caption: "Tu kha mee sua, noodles with braised pork trotter" },
+      ] },
+      { type: "heading", text: "Penang" },
+      { type: "text", text: "I crossed over to the peninsula for New Year's Eve in George Town, where the whole street was the party." },
+      { type: "image", src: "images/travel/malaysia-2026/04-penang-new-years-eve.jpg", caption: "New Year's Eve in George Town, with Santa still on duty", wide: true },
+      { type: "text", text: "In the daylight, George Town is a mix of everything that makes Malaysia what it is. A mosque, a Hindu temple and a Chinese clan house are all a short walk apart, with street art in between." },
+      { type: "image", src: "images/travel/malaysia-2026/04-penang-street.jpg", caption: "Lanterns and sea turtles", wide: true },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/malaysia-2026/04-penang-mosque.jpg", caption: "Kapitan Keling Mosque" },
+        { src: "images/travel/malaysia-2026/04-penang-hindu-temple.jpg", caption: "A Hindu temple" },
+        { src: "images/travel/malaysia-2026/04-penang-clan-house.jpg", caption: "The Cheah clan house" },
+      ] },
+      { type: "gallery", shape: "4 / 3", images: [
+        { src: "images/travel/malaysia-2026/04-penang-mural.jpg", caption: "Me, making waves" },
+        { src: "images/travel/malaysia-2026/04-penang-mahjong.jpg", caption: "A mahjong table, ready to go" },
+      ] },
+      { type: "text", text: "Penang takes its food as seriously as its temples." },
+      { type: "gallery", shape: "3 / 4", images: [
+        { src: "images/travel/malaysia-2026/04-penang-assam-laksa.jpg", caption: "Assam laksa, sour and spicy" },
+        { src: "images/travel/malaysia-2026/04-penang-rojak.jpg", caption: "Rojak, with char kway teow behind" },
+      ] },
+      { type: "text", text: "Before leaving, I climbed up to Kek Lok Si, a huge Buddhist temple on the hillside above the city." },
+      { type: "image", src: "images/travel/malaysia-2026/04-penang-kek-lok-si.jpg", caption: "Kek Lok Si", wide: true },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/malaysia-2026/04-penang-kek-lok-si-view.jpg", caption: "The view over the city" },
+        { src: "images/travel/malaysia-2026/04-penang-kek-lok-si-gate.jpg", caption: "The garden gate" },
+      ] },
+      { type: "image", src: "images/travel/malaysia-2026/04-penang-kek-lok-si-interior.jpg", caption: "Inside, every surface is carved or painted", wide: true },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/malaysia-2026/04-penang-kek-lok-si-hall.jpg", caption: "Lanterns and incense at one of the halls" },
+        { src: "images/travel/malaysia-2026/04-penang-kek-lok-si-garden.jpg", caption: "Stone lions in the garden" },
+      ] },
+      { type: "heading", text: "Klang and Pulau Ketam" },
+      { type: "text", text: "Next was Klang, the home of bak kut teh, pork ribs simmered in herbal broth." },
+      { type: "image", src: "images/travel/malaysia-2026/05-klang-bak-kut-teh.jpg", caption: "Bak kut teh, soup and dry" },
+      { type: "text", text: "From there I went out to Pulau Ketam, which means Crab Island. The village is built on stilts over the mud, and lunch was exactly what the name promises." },
+      { type: "image", src: "images/travel/malaysia-2026/05-ketam-stilt-houses.jpg", caption: "The fishing village at Pulau Ketam", wide: true },
+      { type: "image", src: "images/travel/malaysia-2026/05-ketam-us.jpg", caption: "My girlfriend and me, with our own portable shade", wide: true },
+      { type: "gallery", shape: "4 / 3", images: [
+        { src: "images/travel/malaysia-2026/05-klang-wantan-mee.jpg", caption: "Wantan mee in Klang that morning" },
+        { src: "images/travel/malaysia-2026/05-ketam-crab.jpg", caption: "Crab on Crab Island" },
+      ] },
+      { type: "text", text: "That evening my cousin taught me how to make laksa, and we finished with durian, the king of fruits." },
+      { type: "gallery", shape: "3 / 4", images: [
+        { src: "images/travel/malaysia-2026/05-klang-broth.jpg", caption: "The laksa, before the coconut milk" },
+        { src: "images/travel/malaysia-2026/05-klang-laksa.jpg", caption: "The finished bowl" },
+      ] },
+      { type: "gallery", shape: "3 / 4", images: [
+        { src: "images/travel/malaysia-2026/05-klang-durian.jpg", caption: "Durian, before" },
+        { src: "images/travel/malaysia-2026/05-klang-eating-durian.jpg", caption: "Durian, during" },
+      ] },
+      { type: "heading", text: "Batu Caves, Kuala Lumpur" },
+      { type: "text", text: "The trip ended at the Batu Caves, where a golden statue of Lord Murugan, over 40 metres tall, stands beside the rainbow staircase up to the caves." },
+      { type: "image", src: "images/travel/malaysia-2026/06-kuala-lumpur-batu-caves.jpg", caption: "Lord Murugan and the 272 steps" },
     ],
   },
   {
@@ -559,14 +673,106 @@ const TRAVELS = [
     title: "Europe",
     location: "",                             // optional, shown before the date
     date: "2022",
-    cover: "images/placeholder.svg",
+    cover: "images/travel/europe-2022/cover.jpg",
     summary: "Iron Maiden concert in Berlin, then Amsterdam, Paris, and London.",
     content: [
-      { type: "text", text: "Story coming soon." },
-      { type: "image", src: "images/placeholder.svg", caption: "", wide: true },
-      { type: "gallery", images: [
-        { src: "images/placeholder.svg", caption: "" },
-        { src: "images/placeholder.svg", caption: "" },
+      { type: "text", text: "Two weeks, four countries, and one very loud reason to start in Berlin." },
+      { type: "heading", text: "Berlin, Germany" },
+      { type: "text", text: "I started at Checkpoint Charlie at nine in the morning and walked the rest of Berlin's history from there: the Reichstag, the Brandenburg Gate, and what's left of the Wall." },
+      { type: "image", src: "images/travel/europe-2022/01-berlin-brandenburg-gate.jpg", caption: "The Brandenburg Gate", wide: true },
+      { type: "gallery", shape: "3 / 4", images: [
+        { src: "images/travel/europe-2022/01-berlin-wall.jpg", caption: "The East Side Gallery" },
+        { src: "images/travel/europe-2022/01-berlin-beer.jpg", caption: "Lunch, more or less" },
+      ] },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/europe-2022/01-berlin-checkpoint-charlie.jpg", caption: "Checkpoint Charlie" },
+        { src: "images/travel/europe-2022/01-berlin-reichstag.jpg", caption: "The Reichstag" },
+        { src: "images/travel/europe-2022/01-berlin-cathedral.jpg", caption: "Berlin Cathedral and the TV Tower" },
+      ] },
+      { type: "text", text: "Then came the main event: Iron Maiden at the Waldbühne, an open-air amphitheatre in the woods. This is “The Clansman”, with Bruce Dickinson swinging a sword and Eddie looking on from the backdrop." },
+      { type: "video", src: "images/travel/europe-2022/01-berlin-iron-maiden.mp4", poster: "images/travel/europe-2022/01-berlin-iron-maiden.jpg", caption: "Iron Maiden at the Waldbühne, July 4, 2022", wide: true },
+      { type: "text", text: "The next morning was a little quieter, at the Pergamon Museum, where the blue gate of ancient Babylon stands indoors." },
+      { type: "image", src: "images/travel/europe-2022/01-berlin-ishtar-gate.jpg", caption: "The Ishtar Gate", wide: true },
+      { type: "heading", text: "Amsterdam, Netherlands" },
+      { type: "text", text: "I was in Amsterdam by sunset that same day, just as the light turned gold along the Amstel." },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/europe-2022/02-amsterdam-amstel-hotel.jpg", caption: "Last light on the Amstel Hotel" },
+        { src: "images/travel/europe-2022/02-amsterdam-canal.jpg", caption: "Houses straight out of the water" },
+      ] },
+      { type: "text", text: "The next few days were for the masters, Van Gogh and Rembrandt, plus raw herring, the Heineken brewery and a boat through the canals." },
+      { type: "gallery", shape: "2 / 3", images: [
+        { src: "images/travel/europe-2022/02-amsterdam-van-gogh.jpg", caption: "Van Gogh, by Van Gogh" },
+        { src: "images/travel/europe-2022/02-amsterdam-rembrandt.jpg", caption: "Rembrandt, by Rembrandt" },
+      ] },
+      { type: "image", src: "images/travel/europe-2022/02-amsterdam-boat.jpg", caption: "On the Amstel", wide: true },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/europe-2022/02-amsterdam-rijksmuseum.jpg", caption: "The Rijksmuseum" },
+        { src: "images/travel/europe-2022/02-amsterdam-houseboat.jpg", caption: "A houseboat with a better garden than most houses" },
+        { src: "images/travel/europe-2022/02-amsterdam-heineken.jpg", caption: "Inside the Heineken brewery" },
+      ] },
+      { type: "gallery", shape: "3 / 4", images: [
+        { src: "images/travel/europe-2022/02-amsterdam-bikes.jpg", caption: "Bikes, everywhere" },
+        { src: "images/travel/europe-2022/02-amsterdam-herring.jpg", caption: "Raw herring with onions and pickles" },
+      ] },
+      { type: "heading", text: "London, England" },
+      { type: "text", text: "My first day in London started with the Rosetta Stone and ended at Buckingham Palace, with Trafalgar Square, Churchill's War Rooms and Big Ben in between." },
+      { type: "image", src: "images/travel/europe-2022/03-london-big-ben.jpg", caption: "Big Ben, 5:10 pm", wide: true },
+      { type: "gallery", shape: "2 / 3", images: [
+        { src: "images/travel/europe-2022/03-london-mummy.jpg", caption: "An Egyptian coffin at the British Museum" },
+        { src: "images/travel/europe-2022/03-london-winged-bull.jpg", caption: "A winged bull from ancient Assyria" },
+      ] },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/europe-2022/03-london-rosetta-stone.jpg", caption: "The Rosetta Stone, up close" },
+        { src: "images/travel/europe-2022/03-london-trafalgar-square.jpg", caption: "Trafalgar Square" },
+        { src: "images/travel/europe-2022/03-london-war-rooms.jpg", caption: "The Churchill War Rooms" },
+      ] },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/europe-2022/03-london-westminster-abbey.jpg", caption: "Westminster Abbey" },
+        { src: "images/travel/europe-2022/03-london-buckingham-palace.jpg", caption: "Buckingham Palace" },
+      ] },
+      { type: "text", text: "The second day was along the Thames, then a night at the orchestra. Not quite Iron Maiden, but close." },
+      { type: "image", src: "images/travel/europe-2022/03-london-tower-bridge.jpg", caption: "Tower Bridge", wide: true },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/europe-2022/03-london-hms-belfast.jpg", caption: "HMS Belfast" },
+        { src: "images/travel/europe-2022/03-london-orchestra.jpg", caption: "A night at the orchestra" },
+      ] },
+      { type: "heading", text: "Paris, France" },
+      { type: "text", text: "Paris began above ground, along the Seine and up to the Panthéon, and finished the day far below it in the Catacombs, where the walls are made of the bones of millions of Parisians." },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/europe-2022/04-paris-seine.jpg", caption: "The Seine" },
+        { src: "images/travel/europe-2022/04-paris-pantheon.jpg", caption: "The Panthéon" },
+      ] },
+      { type: "image", src: "images/travel/europe-2022/04-paris-catacombs.jpg", caption: "The Catacombs", wide: true },
+      { type: "heading", text: "Normandy, France" },
+      { type: "text", text: "I took a day to go out to Juno Beach, where Canadian troops landed on D-Day. More than 2,000 of them are buried nearby at Bény-sur-Mer, in rows of white headstones with maple leaves carved into them." },
+      { type: "image", src: "images/travel/europe-2022/05-normandy-cemetery.jpg", caption: "The Canadian War Cemetery at Bény-sur-Mer", wide: true },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/europe-2022/05-normandy-memorial.jpg", caption: "The liberation memorial at Courseulles-sur-Mer" },
+        { src: "images/travel/europe-2022/05-normandy-flags.jpg", caption: "The flags of Canada and France" },
+      ] },
+      { type: "heading", text: "Bastille Day, Paris" },
+      { type: "text", text: "I was back in Paris for July 14, France's national day. I saw the Eiffel Tower in the morning, then Napoleon's tomb and the Louvre in the afternoon." },
+      { type: "image", src: "images/travel/europe-2022/06-paris-louvre.jpg", caption: "The Louvre", wide: true },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/europe-2022/06-paris-mona-lisa.jpg", caption: "Everyone's view of the Mona Lisa" },
+        { src: "images/travel/europe-2022/06-paris-liberty.jpg", caption: "Liberty Leading the People" },
+      ] },
+      { type: "gallery", shape: "2 / 3", images: [
+        { src: "images/travel/europe-2022/06-paris-eiffel-tower.jpg", caption: "The Eiffel Tower by day" },
+        { src: "images/travel/europe-2022/06-paris-napoleon.jpg", caption: "Napoleon's tomb" },
+      ] },
+      { type: "text", text: "That night there was a concert on the Champ de Mars, and then the whole tower went up in fireworks." },
+      { type: "gallery", shape: "2 / 3", images: [
+        { src: "images/travel/europe-2022/06-paris-tricolore.jpg", caption: "The tower in blue, white and red" },
+        { src: "images/travel/europe-2022/06-paris-fireworks.jpg", caption: "Bastille Day fireworks" },
+      ] },
+      { type: "heading", text: "Versailles, France" },
+      { type: "text", text: "The last stop was the Palace of Versailles: a hall of mirrors, gardens that run to the horizon, and at the far end, the little village built for Marie Antoinette." },
+      { type: "image", src: "images/travel/europe-2022/07-versailles-orangery.jpg", caption: "The Orangery gardens", wide: true },
+      { type: "image", src: "images/travel/europe-2022/07-versailles-hall-of-mirrors.jpg", caption: "The Hall of Mirrors" },
+      { type: "gallery", shape: "3 / 2", images: [
+        { src: "images/travel/europe-2022/07-versailles-apollo.jpg", caption: "The Apollo Fountain" },
+        { src: "images/travel/europe-2022/07-versailles-hamlet.jpg", caption: "The Queen's Hamlet" },
       ] },
     ],
   },

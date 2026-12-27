@@ -194,6 +194,15 @@ function renderBlock(b) {
           ${img(b.src, b.caption)}
           ${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}
         </figure>`;
+    case "video": {
+      // plays like a GIF; visitors who ask for less motion get a play button instead
+      const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+      return `
+        <figure class="post-figure${b.wide ? " wide" : ""}">
+          <video src="${esc(b.src)}" poster="${esc(b.poster || "")}" aria-label="${esc(stripTags(b.caption || ""))}" muted loop playsinline ${still ? "controls" : "autoplay"}></video>
+          ${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}
+        </figure>`;
+    }
     case "gallery":
       return `
         <div class="post-gallery wide cols-${Math.min(b.images.length, 3)}"${b.shape ? ` style="--shape:${esc(b.shape)}"` : ""}>
