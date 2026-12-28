@@ -10,8 +10,10 @@ const esc = (s = "") =>
 
 const stripTags = (s = "") => String(s).replace(/<[^>]*>/g, "");
 
-const img = (src, alt = "", { lazy = true } = {}) =>
-  `<img src="${esc(src || PLACEHOLDER)}" alt="${esc(stripTags(alt))}"${lazy ? ' loading="lazy"' : ""} onerror="this.onerror=null;this.src='${PLACEHOLDER}'">`;
+const slug = (s = "") => stripTags(s).toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
+const img = (src, alt = "", { lazy = true, w, h } = {}) =>
+  `<img src="${esc(src || PLACEHOLDER)}" alt="${esc(stripTags(alt))}"${w && h ? ` width="${+w}" height="${+h}"` : ""}${lazy ? ' loading="lazy"' : ""} onerror="this.onerror=null;this.src='${PLACEHOLDER}'">`;
 
 const param = (key) => new URLSearchParams(location.search).get(key);
 
@@ -186,12 +188,14 @@ function renderBlock(b) {
   switch (b.type) {
     case "heading":
       return `<h2>${b.text}</h2>`;
+    case "country":
+      return `<h2 class="country" id="${slug(b.text)}">${b.text}${b.date ? `<span class="meta">${b.date}</span>` : ""}</h2>`;
     case "quote":
       return `<blockquote>${b.text}</blockquote>`;
     case "image":
       return `
         <figure class="post-figure${b.wide ? " wide" : ""}" data-zoom data-caption="${esc(stripTags(b.caption || ""))}">
-          ${img(b.src, b.caption)}
+          ${img(b.src, b.caption, { w: b.w, h: b.h })}
           ${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}
         </figure>`;
     case "video": {
@@ -199,7 +203,7 @@ function renderBlock(b) {
       const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
       return `
         <figure class="post-figure${b.wide ? " wide" : ""}">
-          <video src="${esc(b.src)}" poster="${esc(b.poster || "")}" aria-label="${esc(stripTags(b.caption || ""))}" muted loop playsinline ${still ? "controls" : "autoplay"}></video>
+          <video data-src="${esc(b.src)}" data-poster="${esc(b.poster || "")}" aria-label="${esc(stripTags(b.caption || ""))}" muted loop playsinline ${still ? "controls" : "autoplay"}></video>
           ${b.caption ? `<figcaption>${b.caption}</figcaption>` : ""}
         </figure>`;
     }
@@ -222,11 +226,86 @@ function renderBlock(b) {
   }
 }
 
+// Clips download only when the visitor gets close to them, and pause when out of view
+function loadClipsOnScroll(root) {
+  const watcher = new IntersectionObserver(
+    (entries) => {
+      for (const { target: v, isIntersecting } of entries) {
+        if (isIntersecting && !v.src) {
+          v.poster = v.dataset.poster;
+          v.src = v.dataset.src;
+        } else if (isIntersecting && v.autoplay) {
+          v.play().catch(() => {});
+        } else if (!isIntersecting) {
+          v.pause();
+        }
+      }
+    },
+    { rootMargin: "800px 0px" }
+  );
+  root.querySelectorAll("video").forEach((v) => watcher.observe(v));
+}
+
+// Long trips: a list of countries beside the page that marks the one being read.
+// Where there is no room beside the page, the same list opens from a button.
+function addContents(root, countries) {
+  root.insertAdjacentHTML(
+    "beforebegin",
+    `<nav class="toc" aria-label="Contents">
+      <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span class="toc-icon" aria-hidden="true"></span><span class="toc-label">Contents</span></button>
+      <ul class="toc-list" id="toc-list">${countries.map((c) => `<li><a href="#${slug(c.text)}">${c.text}</a></li>`).join("")}</ul>
+    </nav>`
+  );
+  const toc = root.previousElementSibling;
+  const button = toc.querySelector(".toc-toggle");
+  const label = toc.querySelector(".toc-label");
+  const links = [...toc.querySelectorAll("a")];
+  const headings = links.map((a) => document.getElementById(a.hash.slice(1)));
+
+  const setOpen = (open) => {
+    toc.classList.toggle("open", open);
+    button.setAttribute("aria-expanded", open);
+  };
+  button.addEventListener("click", () => setOpen(!toc.classList.contains("open")));
+  document.addEventListener("click", (e) => (e.target.closest(".toc a") || !toc.contains(e.target)) && setOpen(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key !== "Escape" || !toc.classList.contains("open")) return;
+    setOpen(false);
+    button.focus();
+  });
+
+  // the current country is the last one whose heading has reached the upper third of the screen
+  let current;
+  const update = () => {
+    const line = Math.max(130, innerHeight * 0.3);
+    const now = links[headings.findLastIndex((h) => h.getBoundingClientRect().top <= line)];
+    if (now === current) return;
+    current?.removeAttribute("aria-current");
+    now?.setAttribute("aria-current", "true");
+    label.textContent = now ? now.textContent : "Contents";
+    button.setAttribute("aria-label", now ? `Contents, now in ${now.textContent}` : "Contents");
+    current = now;
+  };
+  let queued = false;
+  const queue = () => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => {
+      queued = false;
+      update();
+    });
+  };
+  addEventListener("scroll", queue, { passive: true });
+  addEventListener("resize", queue);
+  update();
+}
+
 function renderTrip() {
   const root = document.getElementById("trip");
   const index = TRAVELS.findIndex((t) => t.id === param("id"));
   if (index < 0) return notFound(root, "Trip", "travel.html");
   const t = TRAVELS[index];
+  const countries = t.content.filter((b) => b.type === "country");
   document.title = `${stripTags(t.title)} — ${SITE.name}`;
 
   root.innerHTML = `
@@ -237,8 +316,22 @@ function renderTrip() {
       <p class="lede">${t.summary}</p>
     </header>
     <figure class="post-hero" data-zoom data-caption="${esc(stripTags(t.title))}">${img(t.cover, t.title, { lazy: false })}</figure>
+    ${countries.length > 1 ? `<nav class="post-jump" aria-label="Countries">${countries.map((c) => `<a href="#${slug(c.text)}">${c.text}</a>`).join("")}</nav>` : ""}
     <div class="post-body">${t.content.map(renderBlock).join("")}</div>
     ${pager(TRAVELS, index, (x) => `trip.html?id=${encodeURIComponent(x.id)}`)}`;
+
+  loadClipsOnScroll(root);
+  if (countries.length > 1) addContents(root, countries);
+
+  // opening a link straight to a country: the section didn't exist when the page first loaded
+  if (location.hash) {
+    const jump = () => document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    jump();
+    // the web font can arrive after that and move the section, so land again unless the visitor has scrolled
+    let moved = false;
+    for (const e of ["wheel", "touchstart", "keydown", "mousedown"]) addEventListener(e, () => (moved = true), { once: true, passive: true });
+    document.fonts?.ready.then(() => moved || jump());
+  }
 }
 
 /* ---------- Lightbox: click any photo on a detail page to enlarge ---------- */
