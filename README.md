@@ -5,6 +5,7 @@ Plain HTML, CSS and JavaScript. No build step.
 ## Editing content
 Everything lives in `js/data.js`:
 - `SITE`: your name, role, email, resume path, headshot path and profile links
+- `EXPERIENCE`: the jobs listed on the home page
 - `PROJECTS`: each project's card on the home page and its one-screen detail page (`project.html?id=...`)
 - `TRAVELS`: each trip's card on the travel page and its blog-style page (`trip.html?id=...`)
 

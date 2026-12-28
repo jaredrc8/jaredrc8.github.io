@@ -21,6 +21,43 @@ const SITE = {
 };
 
 /* --------------------------------------------------------------------------
+   EXPERIENCE: the list on the home page, most recent first.
+   Set incoming: true for a job that hasn't started yet, and remove it once it has.
+   -------------------------------------------------------------------------- */
+const EXPERIENCE = [
+  {
+    role: "Hypersonic Aerodynamics Intern",
+    company: "German Aerospace Center (DLR)",
+    location: "Göttingen, Germany",
+    date: "Jun 2027 – Aug 2027",
+    incoming: true,
+    text: "Wind tunnel experiments at the High Enthalpy Shock Tunnel Göttingen (HEG), investigating hypersonic flow control using magnetohydrodynamics.",
+  },
+  {
+    role: "Drone Aerodynamics Intern",
+    company: "Zipline",
+    location: "South San Francisco, CA",
+    date: "Jan 2027 – May 2027",
+    incoming: true,
+    text: "Wind tunnel experiments and CFD in ANSYS Fluent and STAR-CCM+ to reduce drag and propeller noise on the Platform 2 delivery drone and Droid.",
+  },
+  {
+    role: "Graduate Research Assistant",
+    company: "University of Calgary",
+    location: "Calgary, AB",
+    date: "Sep 2025 – Present",
+    text: "Extending a finite element CFD solver in Fortran with ionization chemistry, multi-temperature models and weakly enforced wall boundary conditions for nonequilibrium hypersonic flows.",
+  },
+  {
+    role: "Mechanical Engineering Intern",
+    company: "Imperial Oil (ExxonMobil)",
+    location: "Calgary, AB",
+    date: "Jan 2022 – Apr 2023",
+    text: "Managed a renewable diesel field trial on mine haul trucks and excavators, winning approval for site-wide deployment and a 6% cut in mine carbon emissions. Automated Weibull failure analysis of 100+ components in Python, extending expected component life by up to 30%.",
+  },
+];
+
+/* --------------------------------------------------------------------------
    PROJECTS
    id        → used in the URL: project.html?id=<id>
    steps     → the workflow shown on the project page, start to finish.

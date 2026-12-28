@@ -95,6 +95,18 @@ function renderHome() {
   document.querySelectorAll("[data-site-name]").forEach((n) => (n.textContent = SITE.name));
   document.querySelectorAll("[data-site-role]").forEach((n) => (n.textContent = SITE.role));
 
+  document.getElementById("experience-list").innerHTML = EXPERIENCE.map(
+    (x) => `
+    <li class="job">
+      <p class="meta">${esc(x.date)}${x.incoming ? `<span class="job-tag">Incoming</span>` : ""}</p>
+      <div class="job-body">
+        <h3>${x.role}</h3>
+        <p class="job-place">${[x.company, x.location].filter(Boolean).join(" · ")}</p>
+        <p class="job-text">${x.text}</p>
+      </div>
+    </li>`
+  ).join("");
+
   document.getElementById("project-grid").innerHTML = PROJECTS.map((p) =>
     card({
       href: `project.html?id=${encodeURIComponent(p.id)}`,

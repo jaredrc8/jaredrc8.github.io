@@ -182,6 +182,30 @@ h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; line-height: 1.15; }
 .section-head h2 { font-size: 13px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
 .section-head span { font-size: 13px; color: var(--faint); }
 
+/* ---------- Experience ---------- */
+
+.experience { padding-bottom: clamp(56px, 8vw, 96px); }
+/* same three columns as the project cards below: dates in the first, the rest across two */
+.job {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px clamp(20px, 3vw, 32px);
+}
+.job + .job { margin-top: clamp(28px, 3vw, 36px); }
+.job > .meta { padding-top: 4px; }
+.job-tag { display: block; margin-top: 2px; color: var(--text); }
+.job-body { grid-column: span 2; }
+.job h3 { font-size: 19px; }
+.job-place { margin-top: 4px; font-size: 15px; }
+.job-text { margin-top: 6px; max-width: 640px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+
+@media (max-width: 760px) {
+  .job { grid-template-columns: minmax(0, 1fr); }
+  .job-body { grid-column: auto; }
+  .job > .meta { padding-top: 0; }
+  .job-tag { display: inline; margin-left: 10px; }
+}
+
 /* ---------- Cards ---------- */
 
 .grid {
