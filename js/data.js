@@ -16,7 +16,7 @@ const SITE = {
   headshot: "images/headshot-web.jpg",            // add your photo here; grey placeholder until then
   links: [
     { label: "LinkedIn", url: "https://www.linkedin.com/in/jaredcrebo/" },
-    { label: "GitHub",   url: "https://github.com/jaredrc8" },
+    { label: "GitHub",   url: "https://github.com/jaredcrebo" },
   ],
 };
 
